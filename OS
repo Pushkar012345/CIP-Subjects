@@ -1,0 +1,197 @@
+1.OS and it's Types
+
+**Operating System and its Types – Quick Notes**
+
+🔹 **Definition**:
+An **Operating System (OS)** is an interface between user and hardware.
+
+* Provides environment for program execution.
+* Manages resources: **CPU, Memory, I/O devices, Files**.
+
+---
+
+### **Types of Operating Systems**
+
+1. **Batch OS**
+
+* Jobs grouped into batches (no manual intervention).
+* Used in **Payroll, Bank statements**.
+* ✅ CPU never idle
+* ❌ Completion time unknown, Convoy effect (waiting jobs stuck behind long ones)
+
+---
+
+2. **Time-Sharing OS**
+
+* Multiple users share CPU using **time quantum**.
+* Example: **Multics, Unix**.
+* ✅ Equal opportunity, responsive
+* ❌ Context-switch overhead
+
+---
+
+3. **Distributed OS**
+
+* Multiple independent hardware units managed as one system (loosely coupled).
+* Enables **remote access**.
+* ✅ Fault-tolerant, fast (parallel), scalable
+* Example: Cluster systems
+
+---
+
+4. **Network OS**
+
+* Runs on **server**, manages users, groups, security, data.
+* Example: **Windows Server, Ubuntu Server, CentOS**.
+* ✅ Centralized management, remote access, easy upgrades
+* ❌ Single point of failure (central server)
+
+---
+
+5. **Real-Time OS (RTOS)**
+
+* Used for **mission-critical systems** (Defense, Robots, Air Traffic Control, Space Rovers).
+* ✅ High responsiveness, max utilization, error-free, recoverable
+* ❌ Limited & domain-specific
+
+---
+
+✅ **Summary**:
+
+* **Batch** → Jobs in bulk (offline processing)
+* **Time-Sharing** → Many users, quick switching
+* **Distributed** → Shared independent systems
+* **Network** → Centralized server-based OS
+* **Real-Time** → Fast, reliable, mission-critical
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2)MultiProgramming, MultiProcesssing , Multithreading
+
+**Multiprogramming, Multiprocessing & Multithreading – Quick Notes**
+
+---
+
+### **1. Multiprocessing**
+
+* **Definition**: True parallelism using **multiple CPUs** (each with own cache/memory).
+* Programs run **simultaneously**.
+* ✅ **Advantages**:
+
+  * Fault-tolerant (if one CPU fails, others continue).
+  * Faster computation (horizontal scaling).
+  * Shared I/O & peripherals reduce cost.
+* Example: Modern multi-core systems.
+
+---
+
+### **2. Multiprogramming**
+
+* **Definition**: Multiple programs share **single CPU**.
+* **Fake parallelism** via **context-switching**.
+* Programs stored in a **job pool (queue)**, scheduler picks one by one.
+* ✅ Keeps CPU busy (no idle time).
+* ❌ Dependent on **main memory size**.
+* Example: Old batch systems, simple multitasking OS.
+
+---
+
+### **3. Multithreading**
+
+* **Definition**: Multiple **threads** run as part of the **same process**.
+* Share resources: **memory, code, file descriptors**.
+* Each thread has **own stack & program counter**.
+* Threads = **lightweight processes**.
+* Context switch between threads is **faster** than between processes.
+* Example: **Browser tabs**, all under same process but independent execution.
+
+---
+
+### **Quick Comparison**
+
+| Feature          | Multiprocessing        | Multiprogramming             | Multithreading             |
+| ---------------- | ---------------------- | ---------------------------- | -------------------------- |
+| CPU Count        | Multiple CPUs          | Single CPU                   | Single CPU (multi-thread)  |
+| Parallelism      | True                   | Simulated (via switching)    | Simulated (lightweight)    |
+| Resource Sharing | Limited (between CPUs) | Shared by multiple processes | Shared within same process |
+| Fault Tolerance  | High                   | Low                          | Moderate                   |
+| Example          | Multi-core PC          | Old OS job queue             | Web browser tabs           |
+
+✅ **Summary**:
+
+* **Multiprocessing** → True parallel execution (multiple CPUs).
+* **Multiprogramming** → Many programs, one CPU, fake parallelism.
+* **Multithreading** → Many lightweight threads within one process, fast switching.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3)Process Management-Intro to Process
+
+### **Process – Quick Notes**
+
+**Definition:**
+
+* A **process** = program in execution (active entity).
+* A **program** = passive entity (code stored).
+* Running multiple instances of the same program = multiple processes.
+
+---
+
+### **Process Memory Layout**
+
+* **Text Section** – Code + Program Counter.
+* **Stack** – Temporary data (parameters, return addresses, local vars).
+* **Data Section** – Global variables.
+* **Heap** – Dynamically allocated memory.
+
+---
+
+### **Process States**
+
+* **New** – Program picked from secondary memory.
+* **Ready** – Loaded in main memory, waiting for CPU.
+* **Running** – Process is being executed by CPU.
+* **Blocked/Wait** – Waiting for I/O or resource.
+* **Terminated** – Execution finished, PCB deleted.
+* **Suspend Ready** – Ready but swapped to secondary memory.
+* **Suspend Wait** – Waiting for I/O + swapped to secondary memory.
+
+---
+
+### **Process Control Block (PCB)**
+
+Contains all process-related info (context):
+
+1. **Process ID (PID)** – Unique identifier.
+2. **Process State** – Ready, running, etc.
+3. **CPU Registers** – Must be saved/restored on context switch.
+4. **CPU Scheduling Info** – Priority, quantum, etc.
+5. **Accounting Info** – CPU usage, time limits, IDs.
+6. **I/O Status Info** – Devices/files allocated.
+7. **Memory Info** – Page tables, segment tables.
+8. **Open Files List** – Files in use.
+
+---
+
+### **Context Switching**
+
+* Switching CPU from one process to another by saving/restoring PCB.
+* **Occurs when:**
+
+  1. Higher-priority process arrives.
+  2. Interrupt occurs.
+  3. User ↔ Kernel mode switch.
+  4. Preemptive scheduling.
+
+---
+
+### **Context Switch vs Mode Switch**
+
+* **Mode Switch**: CPU privilege level changes (User ↔ Kernel). Process may not change.
+* **Context Switch**: Entire process context is changed (new PCB loaded).
+
+✅ **Summary**:
+
+* Process = running program.
+* Maintains state via **PCB**.
+* Managed through **states + context switching**.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
